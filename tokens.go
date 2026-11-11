@@ -61,7 +61,7 @@ func readRegexp(path []byte, i int) (int, *Token, error) {
 	re := make([]byte, 0, 32)
 	flags := make([]byte, 0, 8)
 	i++
-	for i < l && !(path[i] == '/' && prev != '\\') {
+	for i < l && path[i] != '/' || prev == '\\' {
 		prev = path[i]
 		re = append(re, prev)
 		i++
@@ -212,7 +212,7 @@ func skipNumber(input []byte, i int) (int, int, error) {
 func skipHex(input []byte, i int) (int, int, error) {
 	start := i - 2
 	for ; i < len(input); i++ {
-		if !((input[i] >= '0' && input[i] <= '9') || (input[i] >= 'a' && input[i] <= 'f') || (input[i] >= 'A' && input[i] <= 'F')) {
+                if (input[i] < '0' || input[i] > '9') && (input[i] < 'a' || input[i] > 'f') && (input[i] < 'A' || input[i] > 'F') {
 			if (input[i] > 'F' && input[i] <= 'Z') || (input[i] > 'f' && input[i] <= 'z') {
 				return start, numHex, errInvalidHexadecimal
 			}

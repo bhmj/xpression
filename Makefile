@@ -11,7 +11,7 @@ Usage: make <target>
 
 some of the <targets> are:
 
-  configure     - install tools and dependencies (gocyclo and golangci-lint)
+  configure     - install tools (golangci-lint)
   build         - build xpression evaluator CLI
   run           - run xpression evaluator CLI
   lint          - run linters
@@ -27,8 +27,7 @@ help:
 	echo "$$USAGE"
 
 configure:
-	go install github.com/fzipp/gocyclo/cmd/gocyclo@latest
-	go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
+	go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest
 
 build:
 	mkdir -p $(OUT)
@@ -39,10 +38,7 @@ run:
 	CGO_ENABLED=0 go run -ldflags "$(LDFLAGS)" -trimpath $(SRC)
 
 lint:
-	echo "------ golangci-lint"
 	golangci-lint run
-	echo "------ gocyclo"
-	gocyclo -over 18 .
 
 test: 
 	go test -cover ./...

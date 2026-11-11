@@ -81,9 +81,10 @@ func evaluate(tokens []*Token, varFunc VariableFunc) (*Operand, []*Token, error)
 		return nil, nil, errNotEnoughArguments
 	}
 	tok := tokens[tokenOperand]
-	if tok.Category == tcLiteral {
+        switch tok.Category {
+        case tcLiteral:
 		return &tok.Operand, tokens[tokenResult:], nil
-	} else if tok.Category == tcVariable {
+	case tcVariable:
 		if varFunc != nil {
 			err := varFunc(tok.Str, &tokens[tokenResult].Operand)
 			return &tokens[tokenResult].Operand, tokens[tokensRest:], err

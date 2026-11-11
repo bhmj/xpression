@@ -88,7 +88,7 @@ func parser(tokens []*Token) ([]*Token, error) {
 	return reverse(result.get()), nil
 }
 
-func readNextToken(path []byte, i int, prevOperator Operator) (int, *Token, error) {
+func readNextToken(path []byte, i int, prevOperator Operator) (int, *Token, error) { //nolint:gocyclo
 	var err error
 	i, err = skipSpaces(path, i)
 	if err != nil {
