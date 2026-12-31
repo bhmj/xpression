@@ -154,7 +154,7 @@ func doArithmetic(op Operator, left *Operand, right *Operand, result *Operand) e
 	case opDivide:
 		result.Number = toNumber(left) / toNumber(right)
 	case opRemainder:
-		result.Number = float64(int64(toNumber(left)) % int64(toNumber(right)))
+		result.Number = math.Mod(toNumber(left), toNumber(right))
 	case opExponentiation:
 		result.Number = math.Pow(toNumber(left), toNumber(right))
 	case opBitwiseAND:
